@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221215-8A91-GeneralizedSnakeEhrhartNumeratorRealNegativeRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $w=\\varepsilon a_1\\cdots a_n$ be a generalized snake word with $n\\ge 1$ and $a_j\\in\\{L,R\\}$, and let $P(w)$ be its generalized snake poset. For each $t\\in\\mathbb Z_{\\ge 0}$, let $L(w;t)$ count the integer points in $t\\mathcal O(P(w))$.\n\nDefine the Ehrhart numerator $h^*(w;z)$ by the identity of formal power series\n$$\\sum_{t\\ge 0}L(w;t)z^t=\\frac{h^*(w;z)}{(1-z)^{2n+5}}.$$\nFor every such word $w$, is every complex root of $h^*(w;z)$ a strictly negative real number?",
+          "title": "Real negative roots of Ehrhart numerators for generalized snake order polytopes",
+          "value": "The conjectured negative real roots would imply log-concavity of the Ehrhart numerator coefficients for every generalized snake order polytope."
+        },
+        "zh": {
+          "statement": "设 $w=\\varepsilon a_1\\cdots a_n$ 为广义蛇形词，其中 $n\\ge 1$，$a_j\\in\\{L,R\\}$。令 $P(w)$ 为相应的广义蛇形偏序集。对每个 $t\\in\\mathbb Z_{\\ge 0}$，以 $L(w;t)$ 表示 $t\\mathcal O(P(w))$ 中的格点数。\n\n用下列形式幂级数恒等式定义 Ehrhart 分子 $h^*(w;z)$\n$$\\sum_{t\\ge 0}L(w;t)z^t=\\frac{h^*(w;z)}{(1-z)^{2n+5}}.$$\n对每个这样的词 $w$，$h^*(w;z)$ 的每个复根是否都是严格负实数？",
+          "title": "广义蛇形序多面体 Ehrhart 分子的负实根猜想",
+          "value": "若猜想成立，则每个广义蛇形序多面体的 Ehrhart 分子系数序列都具有对数凹性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eon Lee",
+          "Andrés R. Vindas-Meléndez",
+          "Zhi Wang"
+        ],
+        "locator": "Section Five, Conjecture Five dot One, part one, page twenty-eight.",
+        "path": "README.md",
+        "prior_credit": "Lee, Vindas-Meléndez, and Wang proposed this root conjecture and reported computational verification for snake words of length at most nine.",
+        "revision": "01c69a09f8352305b6a1c94c6fa1f6a7316adf5a",
+        "sha256": "3d6a599596f5fdd19db35dd8e5e0869c5a7427c6854c001d133931e7ca3947d1"
+      },
+      "state": "preparing",
+      "target_digest": "528097bc3964de54d3d8edfdff4b5ae5e5f978859270dad25a36f81d7076c34d"
+    }
+  }
 }
