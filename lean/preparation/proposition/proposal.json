@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w=\\varepsilon a_1\\cdots a_n$ be a generalized snake word with $n\\ge 1$ and $a_j\\in\\{L,R\\}$, and let $P(w)$ be its generalized snake poset.",
+      "id": "word-and-dimension",
+      "lean_fragment": "∀ (n : ℕ) (w : Fin (n + 1) → Bool),\n    -- The initial epsilon is implicit, with true for L and false for R.\n    let d := 2 * (n + 1) + 4\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct $P(w)$ on $\\{0,\\ldots,2n+3\\}$. Begin with the covers $1\\prec 0$, $2\\prec 0$, $3\\prec 1$, and $3\\prec 2$. At step $j$ for $1\\le j\\le n$, add elements $2j+2$ and $2j+3$ and the covers $2j+3\\prec 2j+1$, $2j+3\\prec 2j+2$, and $2j+2\\prec u_j$. Set $u_j=2j-1$ if $j=1$ and $a_1=L$, or if $j\\ge 2$ and $a_{j-1}\\ne a_j$. Set $u_j=2j$ in all other cases.",
+      "id": "cover-relations",
+      "lean_fragment": "let covers : List (ℕ × ℕ) :=\n      [(1, 0), (2, 0), (3, 1), (3, 2)] ++\n        (List.finRange (n + 1)).flatMap fun i =>\n          let step := i.val + 1\n          let previous : Fin (n + 1) :=\n            ⟨i.val - 1, lt_of_le_of_lt (Nat.sub_le _ _) i.isLt⟩\n          let useLeft := if i.val = 0 then w i else decide (w previous ≠ w i)\n          let upper := if useLeft then 2 * step - 1 else 2 * step\n          [(2 * step + 3, 2 * step + 1), (2 * step + 3, 2 * step + 2),\n            (2 * step + 2, upper)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order polytope $\\mathcal O(P(w))$ consists of the points in $[0,1]^{2n+4}$ satisfying $x_a\\le x_b$ whenever $a\\prec b$ is a cover.",
+      "id": "order-polytope",
+      "lean_fragment": "let latticeCount (t : ℕ) : ℕ :=\n      Nat.card {f : Fin d → Fin (t + 1) //\n        ∀ a b : Fin d, (a.val, b.val) ∈ covers → f a ≤ f b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $t\\in\\mathbb Z_{\\ge 0}$, let $L(w;t)$ count the integer points in $t\\mathcal O(P(w))$.",
+      "id": "dilate-count",
+      "lean_fragment": "let latticeCount (t : ℕ) : ℕ :=\n      Nat.card {f : Fin d → Fin (t + 1) //\n        ∀ a b : Fin d, (a.val, b.val) ∈ covers → f a ≤ f b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the Ehrhart numerator $h^*(w;z)$ by the identity of formal power series\n$$\\sum_{t\\ge 0}L(w;t)z^t=\\frac{h^*(w;z)}{(1-z)^{2n+5}}.$$",
+      "id": "ehrhart-numerator",
+      "lean_fragment": "let numerator : Polynomial ℂ :=\n      (Finset.range (d + 1)).sum fun k =>\n        let coefficient : ℂ := (Finset.range (k + 1)).sum fun j =>\n          (-1 : ℂ) ^ j * (Nat.choose (d + 1) j : ℂ) * (latticeCount (k - j) : ℂ)\n        Polynomial.C coefficient * Polynomial.X ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such word $w$, is every complex root of $h^*(w;z)$ a strictly negative real number?",
+      "id": "negative-real-roots",
+      "lean_fragment": "∀ z : ℂ, numerator.eval z = 0 → z.im = 0 ∧ z.re < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01c69a09f8352305b6a1c94c6fa1f6a7316adf5a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement constructs the snake from its letters, counts order preserving integral assignments in every dilation, and expresses the root conjecture for the numerator of the generating series.",
+      "credit": "Eon Lee, Andrés R. Vindas-Meléndez, and Zhi Wang posed this as the first part of Conjecture Five point One in the second arXiv version of their paper. They report checking snake words of length at most nine.",
+      "motivation": "The conjecture asks where the roots of the Ehrhart numerator lie for the whole family of generalized snake order polytopes. Strictly negative real roots would imply log concavity of the numerator coefficients.",
+      "statement": "Let $w=\\varepsilon a_1\\cdots a_n$ be a generalized snake word with $n\\ge 1$ and $a_j\\in\\{L,R\\}$, and let $P(w)$ be its generalized snake poset. For each $t\\in\\mathbb Z_{\\ge 0}$, let $L(w;t)$ count the integer points in $t\\mathcal O(P(w))$.\n\nDefine the Ehrhart numerator $h^*(w;z)$ by the identity of formal power series\n$$\\sum_{t\\ge 0}L(w;t)z^t=\\frac{h^*(w;z)}{(1-z)^{2n+5}}.$$\nFor every such word $w$, is every complex root of $h^*(w;z)$ a strictly negative real number?",
+      "title": "Real negative roots of Ehrhart numerators for generalized snake order polytopes"
+    },
+    "zh": {
+      "contribution": "Lean 命题按字母逐步构造蛇形偏序集，用保序整数赋值计算各次伸缩的格点数，并对计数生成级数的分子陈述根的猜想。",
+      "credit": "Eon Lee、Andrés R. Vindas-Meléndez 和 Zhi Wang 在论文的 arXiv 第二版中提出了猜想五点一的第一问，并报告核验了长度至多九的蛇形词。",
+      "motivation": "猜想询问整个广义蛇形序多面体族的 Ehrhart 分子的根位于何处。若所有根都是严格负实数，则分子的系数序列具有对数凹性。",
+      "statement": "设 $w=\\varepsilon a_1\\cdots a_n$ 为广义蛇形词，其中 $n\\ge 1$，$a_j\\in\\{L,R\\}$。令 $P(w)$ 为相应的广义蛇形偏序集。对每个 $t\\in\\mathbb Z_{\\ge 0}$，以 $L(w;t)$ 表示 $t\\mathcal O(P(w))$ 中的格点数。\n\n用下列形式幂级数恒等式定义 Ehrhart 分子 $h^*(w;z)$\n$$\\sum_{t\\ge 0}L(w;t)z^t=\\frac{h^*(w;z)}{(1-z)^{2n+5}}.$$\n对每个这样的词 $w$，$h^*(w;z)$ 的每个复根是否都是严格负实数？",
+      "title": "广义蛇形序多面体 Ehrhart 分子的负实根猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221215-8A91-GeneralizedSnakeEhrhartNumeratorRealNegativeRoots",
+  "review_scope": {
+    "boundary_cases": "Both one-letter words occur. The first step uses its own letter and subsequent steps compare adjacent letters. The zeroth dilation gives one assignment and numerator constant coefficient one.",
+    "correspondence": {
+      "conclusion": "A value that annihilates the numerator must have imaginary part zero and real part strictly less than zero.",
+      "correspondence": "The Lean size is twice the number of letters plus four. Finite assignments count the integer points and the binomial coefficient sum multiplies their series by its Ehrhart denominator.",
+      "definitions": "Definitions Two point One and Two point Two give the alphabet and covers. Sections Two point Two and Two point Three supply the order polytope, dilate counts, and the numerator of their generating series.",
+      "hypotheses": "The letters after the initial epsilon form an arbitrary nonempty word over L and R. The variable tested in the root condition ranges over the complex numbers.",
+      "reviewer": "site-review--awu_aS985kb6vw5DQq7VNGP2pD4NdV_FiFAuUrXD3U",
+      "scope": "The first numbered part of the conjecture concerns the numerator in the series variable. The second part concerns the roots of the ordinary Ehrhart polynomial in the dilation variable.",
+      "source_statement": "On page twenty-eight of arXiv version two, the first part of Conjecture Five point One asks whether every root of the Ehrhart numerator is real and negative for every positive-length generalized snake word."
+    },
+    "dependencies": "The reading uses only the cited cover construction, the lattice order polytope description, and the numerator identity and degree bound of Ehrhart theory. The frozen Lean file imports Mathlib.",
+    "domains": "Natural numbers index positive word lengths by a successor and parameterize all integral dilations including zero. The polynomial and its evaluation range over the complex numbers.",
+    "nonvacuity": "Words of every positive length exist. The constant coefficient is one, and the paper gives nonconstant numerators for positive-length examples on page eight.",
+    "preparer": "site-publication-01c69a09f8352305b6a1c94c6fa1f6a7316adf5a",
+    "reviewer": "site-review--awu_aS985kb6vw5DQq7VNGP2pD4NdV_FiFAuUrXD3U",
+    "source_sha256": "3d6a599596f5fdd19db35dd8e5e0869c5a7427c6854c001d133931e7ca3947d1",
+    "target_digest": "528097bc3964de54d3d8edfdff4b5ae5e5f978859270dad25a36f81d7076c34d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eon Lee",
+      "Andrés R. Vindas-Meléndez",
+      "Zhi Wang"
+    ],
+    "locator": "Section Five, Conjecture Five dot One, part one, page twenty-eight.",
+    "path": "README.md",
+    "prior_credit": "Lee, Vindas-Meléndez, and Wang proposed this root conjecture and reported computational verification for snake words of length at most nine.",
+    "revision": "01c69a09f8352305b6a1c94c6fa1f6a7316adf5a",
+    "sha256": "3d6a599596f5fdd19db35dd8e5e0869c5a7427c6854c001d133931e7ca3947d1"
+  },
+  "source_digest": "3d6a599596f5fdd19db35dd8e5e0869c5a7427c6854c001d133931e7ca3947d1",
+  "sources": {
+    "README.md": {
+      "sha256": "3d6a599596f5fdd19db35dd8e5e0869c5a7427c6854c001d133931e7ca3947d1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (w : Fin (n + 1) → Bool),\n    -- The initial epsilon is implicit, with true for L and false for R.\n    let d := 2 * (n + 1) + 4\n    let covers : List (ℕ × ℕ) :=\n      [(1, 0), (2, 0), (3, 1), (3, 2)] ++\n        (List.finRange (n + 1)).flatMap fun i =>\n          let step := i.val + 1\n          let previous : Fin (n + 1) :=\n            ⟨i.val - 1, lt_of_le_of_lt (Nat.sub_le _ _) i.isLt⟩\n          let useLeft := if i.val = 0 then w i else decide (w previous ≠ w i)\n          let upper := if useLeft then 2 * step - 1 else 2 * step\n          [(2 * step + 3, 2 * step + 1), (2 * step + 3, 2 * step + 2),\n            (2 * step + 2, upper)]\n    let latticeCount (t : ℕ) : ℕ :=\n      Nat.card {f : Fin d → Fin (t + 1) //\n        ∀ a b : Fin d, (a.val, b.val) ∈ covers → f a ≤ f b}\n    -- Multiplication of the Ehrhart series by the denominator gives these coefficients.\n    let numerator : Polynomial ℂ :=\n      (Finset.range (d + 1)).sum fun k =>\n        let coefficient : ℂ := (Finset.range (k + 1)).sum fun j =>\n          (-1 : ℂ) ^ j * (Nat.choose (d + 1) j : ℂ) * (latticeCount (k - j) : ℂ)\n        Polynomial.C coefficient * Polynomial.X ^ k\n    ∀ z : ℂ, numerator.eval z = 0 → z.im = 0 ∧ z.re < 0\n",
+    "state": "preparing",
+    "target_digest": "528097bc3964de54d3d8edfdff4b5ae5e5f978859270dad25a36f81d7076c34d"
+  },
+  "target_id": "proposition"
+}

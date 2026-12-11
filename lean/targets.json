@@ -24,6 +24,30 @@
           "value": "若猜想成立，则每个广义蛇形序多面体的 Ehrhart 分子系数序列都具有对数凹性。"
         }
       },
+      "review": {
+        "boundary_cases": "Both one-letter words occur. The first step uses its own letter and subsequent steps compare adjacent letters. The zeroth dilation gives one assignment and numerator constant coefficient one.",
+        "correspondence": {
+          "conclusion": "A value that annihilates the numerator must have imaginary part zero and real part strictly less than zero.",
+          "correspondence": "The Lean size is twice the number of letters plus four. Finite assignments count the integer points and the binomial coefficient sum multiplies their series by its Ehrhart denominator.",
+          "definitions": "Definitions Two point One and Two point Two give the alphabet and covers. Sections Two point Two and Two point Three supply the order polytope, dilate counts, and the numerator of their generating series.",
+          "hypotheses": "The letters after the initial epsilon form an arbitrary nonempty word over L and R. The variable tested in the root condition ranges over the complex numbers.",
+          "reviewer": "site-review--awu_aS985kb6vw5DQq7VNGP2pD4NdV_FiFAuUrXD3U",
+          "scope": "The first numbered part of the conjecture concerns the numerator in the series variable. The second part concerns the roots of the ordinary Ehrhart polynomial in the dilation variable.",
+          "source_statement": "On page twenty-eight of arXiv version two, the first part of Conjecture Five point One asks whether every root of the Ehrhart numerator is real and negative for every positive-length generalized snake word."
+        },
+        "dependencies": "The reading uses only the cited cover construction, the lattice order polytope description, and the numerator identity and degree bound of Ehrhart theory. The frozen Lean file imports Mathlib.",
+        "domains": "Natural numbers index positive word lengths by a successor and parameterize all integral dilations including zero. The polynomial and its evaluation range over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "8f8c96402e3407a03ef35d051267e43e4a356e2489a61ce6ba52152568f0e01b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d8a8aea8c0d1791bb0b8412fa9757df1620f6de73ce6ce0be062550bbd4cdf7c"
+        },
+        "nonvacuity": "Words of every positive length exist. The constant coefficient is one, and the paper gives nonconstant numerators for positive-length examples on page eight.",
+        "preparer": "site-publication-01c69a09f8352305b6a1c94c6fa1f6a7316adf5a",
+        "reviewer": "site-review--awu_aS985kb6vw5DQq7VNGP2pD4NdV_FiFAuUrXD3U",
+        "source_sha256": "3d6a599596f5fdd19db35dd8e5e0869c5a7427c6854c001d133931e7ca3947d1",
+        "target_digest": "528097bc3964de54d3d8edfdff4b5ae5e5f978859270dad25a36f81d7076c34d"
+      },
       "source": {
         "authors": [
           "Eon Lee",
@@ -36,7 +60,7 @@
         "revision": "01c69a09f8352305b6a1c94c6fa1f6a7316adf5a",
         "sha256": "3d6a599596f5fdd19db35dd8e5e0869c5a7427c6854c001d133931e7ca3947d1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "528097bc3964de54d3d8edfdff4b5ae5e5f978859270dad25a36f81d7076c34d"
     }
   }
